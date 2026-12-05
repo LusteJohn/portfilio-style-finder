@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Check, Compass, GraduationCap, LayoutGrid, Layers, Library, Moon, Monitor, Palette,
-  PenTool, Search, Server, Shapes, Sparkles, Sun, Terminal,
+  PanelsTopLeft, PenTool, Search, Server, Shapes, Sparkles, Sun, Terminal,
 } from "lucide-react";
 import { S, Q, EL } from "./data";
+import PortfolioBuilder from "./components/PortfolioBuilder.jsx";
 
 const OPTION_ICON = { fe: Monitor, be: Server, de: PenTool, st: GraduationCap };
 const CAT_ICON = {
@@ -136,6 +137,10 @@ export default function App() {
                 <Sparkles size={18} aria-hidden="true" />
                 <span>Find your style</span>
               </a>
+              <a className="side-link" href="#builder">
+                <PanelsTopLeft size={18} aria-hidden="true" />
+                <span>Portfolio builder</span>
+              </a>
               <a className="side-link" href="#styles">
                 <Library size={18} aria-hidden="true" />
                 <span>Style library</span>
@@ -215,6 +220,8 @@ export default function App() {
             )}
           </div>
         </section>
+
+        <PortfolioBuilder />
 
         <section id="styles" aria-labelledby="lh">
           <h2 id="lh">All styles</h2>
