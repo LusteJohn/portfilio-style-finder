@@ -11,23 +11,7 @@ import {
   UserRound,
   Wrench,
 } from "lucide-react";
-
-const STYLES = [
-  { id: "minimal", label: "Minimal" },
-  { id: "swiss", label: "Swiss editorial" },
-  { id: "brutal", label: "Neo-brutalist" },
-  { id: "maximal", label: "Maximalist" },
-  { id: "flat", label: "Flat design" },
-  { id: "glass", label: "Glass" },
-  { id: "neu", label: "Neumorphic" },
-  { id: "clay", label: "Claymorphism" },
-  { id: "aurora", label: "Aurora glow" },
-  { id: "liquid", label: "Liquid glass" },
-  { id: "bento", label: "Bento grid" },
-  { id: "term", label: "Terminal" },
-  { id: "kinetic", label: "Kinetic type" },
-  { id: "y2k", label: "Y2K retro" },
-];
+import { PORTFOLIO_STYLES } from "./portfolioStyles.js";
 
 const SECTIONS = [
   { type: "intro", label: "Hero introduction", icon: UserRound },
@@ -96,7 +80,7 @@ function SectionContent({ type }) {
   );
 }
 
-export default function PortfolioBuilder() {
+export default function PortfolioBuilder({ hidden = false }) {
   const [style, setStyle] = useState("minimal");
   const [sections, setSections] = useState(INITIAL_SECTIONS);
   const [dropTarget, setDropTarget] = useState(null);
@@ -152,7 +136,7 @@ export default function PortfolioBuilder() {
   };
 
   return (
-    <section className="portfolio-builder" id="builder" aria-labelledby="builder-title">
+    <section className="portfolio-builder" id="builder" aria-labelledby="builder-title" hidden={hidden}>
       <div className="builder-heading">
         <div>
           <p className="builder-kicker">MAKE IT YOURS</p>
@@ -163,7 +147,7 @@ export default function PortfolioBuilder() {
       </div>
 
       <div className="builder-style-picker" role="group" aria-label="Choose a visual style">
-        {STYLES.map((option) => (
+        {PORTFOLIO_STYLES.map((option) => (
           <button
             className={`builder-style-option${style === option.id ? " selected" : ""}`}
             key={option.id}

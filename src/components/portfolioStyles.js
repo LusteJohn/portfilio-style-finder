@@ -1,0 +1,16 @@
+export const PORTFOLIO_STYLES = [
+  { id: "minimal", label: "Minimal" },
+  { id: "swiss", label: "Swiss editorial" },
+  { id: "brutal", label: "Neo-brutalist" },
+  { id: "maximal", label: "Maximalist" },
+  { id: "flat", label: "Flat design" },
+  { id: "glass", label: "Glass" },
+  { id: "neu", label: "Neumorphic" },
+  { id: "clay", label: "Claymorphism" },
+  { id: "aurora", label: "Aurora glow" },
+  { id: "liquid", label: "Liquid glass" },
+  { id: "bento", label: "Bento grid" },
+  { id: "term", label: "Terminal" },
+  { id: "kinetic", label: "Kinetic type" },
+  { id: "y2k", label: "Y2K retro" },
+];
